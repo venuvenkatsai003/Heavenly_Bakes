@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavnly Bakes</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <nav>
+            <aside id="nav1"><a href="./index.html"><h1>Heavenly Bakes</h1></a></aside>
+            <aside id="nav2">
+                <a href="./about.html">About</a>
+                <a href="./menu.html">Menu</a>
+                <a href="./contactUs.html">Contact us</a>
+            </aside>
+            <aside id="nav3">
+                <i class="ri-shopping-cart-2-line" id="cart_icon"></i>
+                <div id="cart_quantity">0</div>
+                <p id="cart_price">₹0.00</p>
+            </aside>
+        </nav>
+        <aside id="sidebar">
+    <section id="sidebar_one">
+        <h1>Cart</h1>
+        <p id="close_sidebar">x</p>
+    </section>
+    <hr>
+    <section id="sidebar_items">
+        <!-- Cart items will be injected here dynamically -->
+    </section>
+</aside>
+        <div id="menu">
+            <h1>Our Menu</h1>
+            <div id="menu_btn">
+                <button class="active" onclick="filterItem('all')">All</button>
+                <button onclick="filterItem('croissant')">Croissant</button>
+                <button onclick="filterItem('bread')">Bread</button>
+                <button onclick="filterItem('cake')">Cakes</button>
+                <button onclick="filterItem('fruitTart')">fruitTart</button>
+            </div>
+        </div>
+    <div class="card-container">
+    <div class="card croissant">
+        <aside class="card1">
+            <img src="./Assets/Croissant.jpeg" alt="Croissant">
+            <div class="card_info">
+                <h2>Croissant</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+    <div class="card fruitTart">
+        <aside class="card1">
+            <img src="./Assets/fruitTart.jpg" alt="Fruit Tart">
+            <div class="card_info">
+                <h2>Fruit Tart</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card bread">
+        <aside class="card1">
+            <img src="./Assets/Bread.jpg" alt="Bread">
+            <div class="card_info">
+                <h2>Bread</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card cake">
+        <aside class="card1">
+            <img src="./Assets/choclateCake.jpg" alt="Cake">
+            <div class="card_info">
+                <h2>Cake</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card croissant">
+        <aside class="card1">
+            <img src="./Assets/Croissant.jpeg" alt="Croissant">
+            <div class="card_info">
+                <h2>Croissant</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card cake">
+        <aside class="card1">
+            <img src="./Assets/choclateCake.jpg" alt="Cake">
+            <div class="card_info">
+                <h2>Cake</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card bread">
+        <aside class="card1">
+            <img src="./Assets/Bread.jpg" alt="Bread">
+            <div class="card_info">
+                <h2>Bread</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card croissant">
+        <aside class="card1">
+            <img src="./Assets/Croissant.jpeg" alt="Croissant">
+            <div class="card_info">
+                <h2>Croissant</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card fruitTart">
+        <aside class="card1">
+            <img src="./Assets/fruitTart.jpg" alt="Fruit Tart">
+            <div class="card_info">
+                <h2>Fruit Tart</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card cake">
+        <aside class="card1">
+            <img src="./Assets/choclateCake.jpg" alt="Cake">
+            <div class="card_info">
+                <h2>Cake</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card croissant">
+        <aside class="card1">
+            <img src="./Assets/Croissant.jpeg" alt="Croissant">
+            <div class="card_info">
+                <h2>Croissant</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card bread">
+        <aside class="card1">
+            <img src="./Assets/Bread.jpg" alt="Bread">
+            <div class="card_info">
+                <h2>Bread</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card fruitTart">
+        <aside class="card1">
+            <img src="./Assets/fruitTart.jpg" alt="Fruit Tart">
+            <div class="card_info">
+                <h2>Fruit Tart</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card cake">
+        <aside class="card1">
+            <img src="./Assets/choclateCake.jpg" alt="Cake">
+            <div class="card_info">
+                <h2>Cake</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card croissant">
+        <aside class="card1">
+            <img src="./Assets/Croissant.jpeg" alt="Croissant">
+            <div class="card_info">
+                <h2>Croissant</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card fruitTart">
+        <aside class="card1">
+            <img src="./Assets/fruitTart.jpg" alt="Fruit Tart">
+            <div class="card_info">
+                <h2>Fruit Tart</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card bread">
+        <aside class="card1">
+            <img src="./Assets/Bread.jpg" alt="Bread">
+            <div class="card_info">
+                <h2>Bread</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+
+    <div class="card cake">
+        <aside class="card1">
+            <img src="./Assets/choclateCake.jpg" alt="Cake">
+            <div class="card_info">
+                <h2>Cake</h2>
+                <p>₹20.00/-</p>
+            </div>
+        </aside>
+        <aside class="card2">
+            <div class="card_quantity">
+                <button class="minus">-</button>
+                <div class="quantity">0</div>
+                <button class="plus">+</button>
+            </div>
+            <div class="addToCart"><button>Add to Cart</button></div>
+        </aside>
+    </div>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
