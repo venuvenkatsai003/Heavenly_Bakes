@@ -1,58 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heavnly Bakes</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Contact Us | Heavenly Bakes
+  </title>
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+  />
+
 </head>
+
 <body>
-    <nav>
-            <aside id="nav1"><a href="./index.html"><h1>Heavenly Bakes</h1></a></aside>
-            <aside id="nav2">
-                <a href="./about.html">About</a>
-                <a href="./menu.html">Menu</a>
-                <a href="./contactUs.html">Contact us</a>
-            </aside>
-            <aside id="nav3">
-                <i class="ri-shopping-cart-2-line" id="cart_icon"></i>
-                <div id="cart_quantity">0</div>
-                <p id="cart_price">₹0.00</p>
-            </aside>
-        </nav>
-        <aside id="sidebar">
-    <section id="sidebar_one">
-        <h1>Cart</h1>
-        <p id="close_sidebar">x</p>
-    </section>
-    <hr>
-    <section id="sidebar_items">
-        <!-- Cart items will be injected here dynamically -->
-    </section>
-</aside>
-    <section id="contact_page">
-        <section id="contact_one">
-            <form action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="dda5dec7-6885-4b7e-b029-1f70e24016eb">
-                <h1>Contact Us</h1>
-                <input type="text" name="Name" placeholder="Name">
-                <input type="email" name="email" placeholder="Email">
-                <textarea rows="10" col="60" name="message" placeholder="message"></textarea>
-                <button type="submit">Submit</button>
-            </form>
-        </section>
-        <section id="contact_two">
-            <div>
-            <h1>Get in Touch</h1>
-             <p>📞 +91 1234567890</p>
-            <p>📧 heavenlyBakes@email.com</p>
-            <p>143, chaitnayapuri</p>
-            </div>
-            <img src="./Assets/hero.webp" alt="">
-        </section>
-    </section>
-    <script src="./script.js"></script>
+
+  <nav class="navbar">
+
+    <div class="logo">
+      Heavenly Bakes
+    </div>
+
+    <div class="nav-links" id="nav-links">
+
+      <a href="./index.html">Home</a>
+
+      <a href="./about.html">About</a>
+
+      <a href="./menu.html">Menu</a>
+
+      <a href="./contactUs.html">Contact</a>
+
+    </div>
+
+    <div class="nav-right">
+
+      <div class="menu-toggle" id="menu-toggle">
+        <i class="ri-menu-3-line"></i>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <section class="contact-section">
+
+    <div class="contact-container">
+
+      <div class="contact-form">
+
+        <h2>
+          Get In Touch
+        </h2>
+
+        <form
+          action="https://api.web3forms.com/submit"
+          method="POST"
+        >
+
+          <input
+            type="hidden"
+            name="access_key"
+            value="YOUR_ACCESS_KEY"
+          />
+
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+          />
+
+          <textarea
+            name="message"
+            rows="6"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button type="submit">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+      <div class="contact-info">
+
+        <img
+          src="./Assets/Baker-2.jpg"
+          alt="Bakery"
+        />
+
+        <div class="contact-details">
+
+          <h3>
+            Visit Us
+          </h3>
+
+          <p>
+            📍 Chaitanyapuri, Hyderabad
+          </p>
+
+          <p>
+            📞 +91 9876543210
+          </p>
+
+          <p>
+            📧 heavenlybakes@email.com
+          </p>
+
+          <p>
+            🕒 10AM - 11PM
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="./script.js"></script>
+
 </body>
 </html>
