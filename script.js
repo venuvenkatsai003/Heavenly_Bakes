@@ -1,131 +1,291 @@
-// let filterItem=(category)=>{
-//     console.log(category)
-// }
-function filterItem(category){
-    let cards=document.querySelectorAll(".card")
-    let button=document.querySelectorAll("#menu_btn>button")
-    cards.forEach((card)=>{
-        if(category=="all"){
-            card.style.display="block"
-        }
-        else{
-            if(card.classList.contains(category)){
-                card.style.display="block"
-            }
-            else{
-                card.style.display="none"
-            }
-        }
-    })
-    button.forEach((btn)=>{
-        btn.classList.remove("active")
-    })
-    event.target.classList.add("active")
-}
-//! Add to cart
+const products = [
+
+  {
+    name: "Butter Croissant",
+    price: 120,
+    category: "croissant",
+    image: "./Assets/Croissant.jpeg"
+  },
+
+  {
+    name: "Chocolate Cake",
+    price: 450,
+    category: "cake",
+    image: "./Assets/choclateCake.jpg"
+  },
+
+  {
+    name: "Fresh Bread",
+    price: 90,
+    category: "bread",
+    image: "./Assets/Bread.jpg"
+  },
+
+  {
+    name: "Fruit Tart",
+    price: 180,
+    category: "fruitTart",
+    image: "./Assets/fruitTart.jpg"
+  },
+
+  {
+    name: "French Croissant",
+    price: 140,
+    category: "croissant",
+    image: "./Assets/Croissant.jpeg"
+  },
+
+  {
+    name: "Chocolate Pastry",
+    price: 220,
+    category: "cake",
+    image: "./Assets/choclateCake.jpg"
+  },
+
+  {
+    name: "Whole Wheat Bread",
+    price: 110,
+    category: "bread",
+    image: "./Assets/Bread.jpg"
+  },
+
+  {
+    name: "Mixed Berry Tart",
+    price: 210,
+    category: "fruitTart",
+    image: "./Assets/fruitTart.jpg"
+  }
+
+];
+
+const productContainer =
+  document.getElementById("product-container");
+
+const filterButtons =
+  document.querySelectorAll("#menu_btn button");
+
 let cart = [];
-let cards = document.querySelectorAll(".card");
 
-cards.forEach((card) => {
-    let name = card.querySelector(".card_info>h2").innerText;
-    let price = Number(card.querySelector(".card_info>p").innerText.replace("₹", "").replace("/-", ""));
-    let quantity = card.querySelector(".card_quantity>.quantity");
-    let image = card.querySelector("img").src;
+function renderProducts(category = "all") {
 
-    let plusBtn = card.querySelector(".plus");
-    plusBtn.addEventListener("click", () => {
-        quantity.innerText = Number(quantity.innerText) + 1;
-    });
+  productContainer.innerHTML = "";
 
-    let minusBtn = card.querySelector(".minus");
-    minusBtn.addEventListener("click", () => {
-        let current = Number(quantity.innerText);
-        if (current > 0) {
-            quantity.innerText = current - 1;
+  const filteredProducts =
+    category === "all"
+      ? products
+      : products.filter(product =>
+          product.category === category
+        );
+
+  filteredProducts.forEach(product => {
+
+    const card = document.createElement("div");
+
+    card.classList.add("card");
+
+    card.innerHTML = `
+      <img src="${product.image}" alt="${product.name}">
+
+      <div class="card-content">
+
+        <h2>${product.name}</h2>
+
+        <p class="price">
+          ₹${product.price}
+        </p>
+
+        <div class="quantity-box">
+
+          <button class="minus">-</button>
+
+          <span class="quantity">1</span>
+
+          <button class="plus">+</button>
+
+        </div>
+
+        <button class="add-btn">
+          Add to Cart
+        </button>
+
+      </div>
+    `;
+
+    const quantityElement =
+      card.querySelector(".quantity");
+
+    let quantity = 1;
+
+    card.querySelector(".plus")
+      .addEventListener("click", () => {
+
+        quantity++;
+
+        quantityElement.innerText = quantity;
+
+      });
+
+    card.querySelector(".minus")
+      .addEventListener("click", () => {
+
+        if (quantity > 1) {
+
+          quantity--;
+
+          quantityElement.innerText = quantity;
+
         }
-    });
 
-    let addBtn = card.querySelector(".addToCart>button");
-    addBtn.addEventListener("click", () => {
-        let qty = Number(quantity.innerText);
-        if (qty > 0) {
-            let existingItem = cart.find(item => item.name === name);
+      });
 
-            if (existingItem) {
-                existingItem.qty += qty;
-            } else {
-                cart.push({ name, price, qty, image :image });
-                addBtn.classList.add("added");
-            }
+    card.querySelector(".add-btn")
+      .addEventListener("click", () => {
 
-            quantity.innerText = 0;
-            updateCart();
-        } else {
-            alert("Please add a minimum of 1 item");
-        }
-    });
+        addToCart(product, quantity);
+
+      });
+
+    productContainer.appendChild(card);
+
+  });
+
+}
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    filterButtons.forEach(btn =>
+      btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    renderProducts(button.dataset.category);
+
+  });
+
 });
+
+function addToCart(product, quantity) {
+
+  const existingItem =
+    cart.find(item =>
+      item.name === product.name
+    );
+
+  if (existingItem) {
+
+    existingItem.quantity += quantity;
+
+  } else {
+
+    cart.push({
+      ...product,
+      quantity
+    });
+
+  }
+
+  updateCart();
+
+}
 
 function updateCart() {
-    let totalQty = 0;
-    let totalPrice = 0;
 
-    cart.forEach((item) => {
-        totalQty += item.qty;
-        totalPrice += item.price * item.qty;
-    });
+  const sidebarItems =
+    document.getElementById("sidebar_items");
 
-    document.getElementById("cart_quantity").innerText = totalQty;
-    document.getElementById("cart_price").innerText = `₹${totalPrice.toFixed(2)}`;
+  const cartQuantity =
+    document.getElementById("cart_quantity");
 
-    let sidebar_items = document.querySelector("#sidebar_items");
-    sidebar_items.innerHTML = "";
+  const cartPrice =
+    document.getElementById("cart_price");
 
-     cart.forEach((item, index) => {
-        sidebar_items.innerHTML += `
-            <div class="items_info">
-                <img src="${item.image}" alt="${item.name}">
-                <div>
-                    <h1>${item.name}</h1>
-                    <p>Quantity: ${item.qty}</p>
-                    <h2>₹${(item.price * item.qty).toFixed(2)}</h2>
-                </div>
-                <button class="remove_btn" onclick="removeItem(${index})">✖</button>
-            </div>
-        `;
-});
+  sidebarItems.innerHTML = "";
+
+  let totalQuantity = 0;
+  let totalPrice = 0;
+
+  cart.forEach((item, index) => {
+
+    totalQuantity += item.quantity;
+
+    totalPrice += item.price * item.quantity;
+
+    const div = document.createElement("div");
+
+    div.classList.add("cart-item");
+
+    div.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+
+      <div>
+
+        <h4>${item.name}</h4>
+
+        <p>Qty: ${item.quantity}</p>
+
+        <p>₹${item.price * item.quantity}</p>
+
+      </div>
+
+      <button onclick="removeItem(${index})">
+        ✖
+      </button>
+    `;
+
+    sidebarItems.appendChild(div);
+
+  });
+
+  cartQuantity.innerText = totalQuantity;
+
+  cartPrice.innerText = `₹${totalPrice}`;
+
 }
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCart();
-}
+
 function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
+
+  cart.splice(index, 1);
+
+  updateCart();
+
 }
 
-// !cart
-// let cart_icon=document.getElementById("cart_icon")
-// let sidebar=document.getElementById("sidebar")
-// cart_icon.addEventListener("click",()=>{
-//     // sidebar.style.right="0px"
-//     sidebar.style.display="block"
-// })
-// let close_sidebar=document.getElementById("close_sidebar")
-// close_sidebar.addEventListener("click",()=>{
-//     // sidebar.style.right="-300px"
-//     sidebar.style.display="none"
-// })
-let cart_icon = document.getElementById("cart_icon");
-let sidebar = document.getElementById("sidebar");
-let close_sidebar = document.getElementById("close_sidebar");
+window.removeItem = removeItem;
 
-// Open sidebar
-cart_icon.addEventListener("click", () => {
-    sidebar.classList.add("open");
+const sidebar =
+  document.getElementById("sidebar");
+
+const cartIcon =
+  document.getElementById("cart_icon");
+
+const closeSidebar =
+  document.getElementById("close_sidebar");
+
+cartIcon.addEventListener("click", () => {
+
+  sidebar.classList.add("open");
+
 });
 
-// Close sidebar
-close_sidebar.addEventListener("click", () => {
-    sidebar.classList.remove("open");
+closeSidebar.addEventListener("click", () => {
+
+  sidebar.classList.remove("open");
+
 });
+
+const menuToggle =
+  document.getElementById("menu-toggle");
+
+const navLinks =
+  document.getElementById("nav-links");
+
+menuToggle.addEventListener("click", () => {
+
+  navLinks.classList.toggle("show-menu");
+
+});
+
+renderProducts();
